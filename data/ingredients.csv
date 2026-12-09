@@ -1,11 +1,72 @@
 fdc_id,name_zh,source_label,preparation,kcal_per_100g,protein_g_per_100g,carbs_g_per_100g,fat_g_per_100g,fiber_g_per_100g,source_url
+167762,生草莓,"Strawberries, raw",生·可食果肉,32,0.67,7.68,0.3,2,https://fdc.nal.usda.gov/food-details/167762/nutrients
+167765,生西瓜,"Watermelon, raw",生·可食果肉,30,0.61,7.55,0.15,0.4,https://fdc.nal.usda.gov/food-details/167765/nutrients
+168250,烤猪里脊瘦肉,"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",熟·烤·仅瘦肉,143,26.17,0,3.51,0,https://fdc.nal.usda.gov/food-details/168250/nutrients
 168409,带皮黄瓜,"Cucumber, with peel, raw",生·带皮,15,0.65,3.63,0.11,0.5,https://fdc.nal.usda.gov/food-details/168409/nutrients
+168411,熟毛豆仁,"Edamame, frozen, prepared",熟·冷冻毛豆仁制备,121,11.91,8.91,5.2,5.2,https://fdc.nal.usda.gov/food-details/168411/nutrients
+168437,熟香菇,"Mushrooms, shiitake, cooked, without salt",熟·无盐,56,1.56,14.39,0.22,2.1,https://fdc.nal.usda.gov/food-details/168437/nutrients
+168463,水煮菠菜,"Spinach, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,23,2.97,3.75,0.26,2.4,https://fdc.nal.usda.gov/food-details/168463/nutrients
+168483,烤红薯肉,"Sweet potato, cooked, baked in skin, flesh, without salt",熟·带皮烤后取肉·无盐,90,2.01,20.71,0.15,3.3,https://fdc.nal.usda.gov/food-details/168483/nutrients
+168875,熟中粒糙米饭,"Rice, brown, medium-grain, cooked (Includes foods for USDA's Food Distribution Program)",熟·中粒糙米,112,2.32,23.51,0.83,1.8,https://fdc.nal.usda.gov/food-details/168875/nutrients
 168878,熟长粒白米饭,"Rice, white, long-grain, regular, enriched, cooked",熟·营养强化白米,130,2.69,28.17,0.28,0.4,https://fdc.nal.usda.gov/food-details/168878/nutrients
+168917,熟藜麦,"Quinoa, cooked",熟,120,4.4,21.3,1.92,2.8,https://fdc.nal.usda.gov/food-details/168917/nutrients
+168926,水煮鸡蛋面,"Noodles, egg, unenriched, cooked, without added salt",熟·未强化·未加盐,138,4.54,25.16,2.07,1.2,https://fdc.nal.usda.gov/food-details/168926/nutrients
+168928,熟意大利面,"Pasta, cooked, unenriched, without added salt",熟·未强化·未加盐,158,5.8,30.86,0.93,1.8,https://fdc.nal.usda.gov/food-details/168928/nutrients
+169097,生甜橙,"Oranges, raw, all commercial varieties",生·可食部分·商业品种平均,47,0.94,11.75,0.12,2.4,https://fdc.nal.usda.gov/food-details/169097/nutrients
+169124,生菠萝,"Pineapple, raw, all varieties",生·可食部分·各品种,50,0.54,13.12,0.12,1.4,https://fdc.nal.usda.gov/food-details/169124/nutrients
+169230,生大蒜,"Garlic, raw",生,149,6.36,33.06,0.5,2.1,https://fdc.nal.usda.gov/food-details/169230/nutrients
+169231,生姜,"Ginger root, raw",生,80,1.82,17.77,0.75,2,https://fdc.nal.usda.gov/food-details/169231/nutrients
+169252,水煮白蘑菇,"Mushrooms, white, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,28,2.17,5.29,0.47,2.2,https://fdc.nal.usda.gov/food-details/169252/nutrients
+169640,蜂蜜,Honey,成品,304,0.3,82.4,0,0.2,https://fdc.nal.usda.gov/food-details/169640/nutrients
+169655,白砂糖,"Sugars, granulated",成品,387,0,99.98,0,0,https://fdc.nal.usda.gov/food-details/169655/nutrients
+169910,生芒果,"Mangos, raw",生·可食果肉,60,0.82,14.98,0.38,1.6,https://fdc.nal.usda.gov/food-details/169910/nutrients
 169967,水煮西兰花,"Broccoli, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,35,2.38,7.18,0.41,3.3,https://fdc.nal.usda.gov/food-details/169967/nutrients
+169976,水煮卷心菜,"Cabbage, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,23,1.27,5.51,0.06,1.9,https://fdc.nal.usda.gov/food-details/169976/nutrients
+169980,水煮大白菜,"Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",熟·水煮沥干·无盐,14,1.5,2.41,0.17,1.7,https://fdc.nal.usda.gov/food-details/169980/nutrients
+169999,水煮甜玉米粒,"Corn, sweet, yellow, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,96,3.41,20.98,1.5,2.4,https://fdc.nal.usda.gov/food-details/169999/nutrients
+170000,生洋葱,"Onions, raw",生,40,1.1,9.34,0.1,1.7,https://fdc.nal.usda.gov/food-details/170000/nutrients
+170050,熟红番茄,"Tomatoes, red, ripe, cooked",熟·红番茄,18,0.95,4.01,0.11,0.7,https://fdc.nal.usda.gov/food-details/170050/nutrients
+170108,生红甜椒,"Peppers, sweet, red, raw",生·红甜椒,26,0.99,6.03,0.3,2.1,https://fdc.nal.usda.gov/food-details/170108/nutrients
+170151,熟全粒芝麻,"Seeds, sesame seeds, whole, roasted and toasted",熟·烘烤·全粒,565,16.96,25.74,48,14,https://fdc.nal.usda.gov/food-details/170151/nutrients
+170158,干烘扁桃仁,"Nuts, almonds, dry roasted, without salt added",熟·干烘·无盐,598,20.96,21.01,52.54,10.9,https://fdc.nal.usda.gov/food-details/170158/nutrients
+170187,生普通核桃仁,"Nuts, walnuts, english",生·普通核桃,654,15.23,13.71,65.21,6.7,https://fdc.nal.usda.gov/food-details/170187/nutrients
+170285,熟珍珠大麦,"Barley, pearled, cooked",熟·珍珠大麦,123,2.26,28.22,0.44,3.8,https://fdc.nal.usda.gov/food-details/170285/nutrients
 170379,生西兰花,"Broccoli, raw",生,34,2.82,6.64,0.37,2.6,https://fdc.nal.usda.gov/food-details/170379/nutrients
+170391,水煮小白菜,"Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",熟·水煮沥干·无盐,12,1.56,1.78,0.16,1,https://fdc.nal.usda.gov/food-details/170391/nutrients
+170394,水煮胡萝卜,"Carrots, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,35,0.76,8.22,0.18,3,https://fdc.nal.usda.gov/food-details/170394/nutrients
+170397,水煮花椰菜,"Cauliflower, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,23,1.84,4.11,0.45,2.3,https://fdc.nal.usda.gov/food-details/170397/nutrients
+170438,水煮土豆肉,"Potatoes, boiled, cooked in skin, flesh, without salt",熟·带皮煮后取肉·无盐,87,1.87,20.13,0.1,1.8,https://fdc.nal.usda.gov/food-details/170438/nutrients
 170457,生红番茄,"Tomatoes, red, ripe, raw, year round average",生·成熟红番茄·全年平均,18,0.88,3.89,0.2,1.2,https://fdc.nal.usda.gov/food-details/170457/nutrients
+170894,脱脂原味希腊酸奶,"Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",成品·原味·脱脂,59,10.19,3.6,0.39,0,https://fdc.nal.usda.gov/food-details/170894/nutrients
+171016,芝麻油,"Oil, sesame, salad or cooking",沙拉或烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/171016/nutrients
 171077,生鸡胸肉,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",生·去皮去骨·纯肉,120,22.5,0,2.62,0,https://fdc.nal.usda.gov/food-details/171077/nutrients
+171265,全脂牛奶,"Milk, whole, 3.25% milkfat, with added vitamin D",液态·乳脂 3.25%·加维生素 D,61,3.15,4.8,3.25,0,https://fdc.nal.usda.gov/food-details/171265/nutrients
+171269,脱脂牛奶,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",液态·加维生素 A 和 D,34,3.37,4.96,0.08,0,https://fdc.nal.usda.gov/food-details/171269/nutrients
+171284,原味全脂酸奶,"Yogurt, plain, whole milk",成品·原味·全脂,61,3.47,4.66,3.25,0,https://fdc.nal.usda.gov/food-details/171284/nutrients
+171287,生全蛋,"Egg, whole, raw, fresh",生·去壳可食部,143,12.56,0.72,9.51,0,https://fdc.nal.usda.gov/food-details/171287/nutrients
+171410,花生油,"Oil, peanut, salad or cooking",沙拉或烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/171410/nutrients
+171411,大豆油,"Oil, soybean, salad or cooking",沙拉或烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/171411/nutrients
 171413,橄榄油,"Oil, olive, salad or cooking",沙拉或烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/171413/nutrients
 171477,烤鸡胸肉,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",熟·烤·纯肉,165,31.02,0,3.57,0,https://fdc.nal.usda.gov/food-details/171477/nutrients
+171496,烤火鸡胸肉,"Turkey, whole, breast, meat only, cooked, roasted",熟·烤·纯肉,147,30.13,0,2.08,0,https://fdc.nal.usda.gov/food-details/171496/nutrients
+171688,生带皮苹果,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",生·带皮·可食部分,52,0.26,13.81,0.17,2.4,https://fdc.nal.usda.gov/food-details/171688/nutrients
+171705,生牛油果,"Avocados, raw, all commercial varieties",生·可食部分·商业品种平均,160,2,8.53,14.66,6.7,https://fdc.nal.usda.gov/food-details/171705/nutrients
+171711,生蓝莓,"Blueberries, raw",生·可食部分,57,0.74,14.49,0.33,2.4,https://fdc.nal.usda.gov/food-details/171711/nutrients
+171794,煎熟牛肉碎,"Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",熟·煎·原料九成瘦肉,230,28.45,0,12.04,0,https://fdc.nal.usda.gov/food-details/171794/nutrients
+171971,水烹熟虾肉,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",熟·湿热烹制·可能有保水添加物,119,22.78,1.52,1.7,0,https://fdc.nal.usda.gov/food-details/171971/nutrients
+172187,炒全蛋,"Egg, whole, cooked, scrambled",熟·炒制全蛋,149,9.99,1.61,10.98,0,https://fdc.nal.usda.gov/food-details/172187/nutrients
+172336,菜籽油,"Oil, canola",烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/172336/nutrients
+172388,烤鸡腿肉,"Chicken, broilers or fryers, thigh, meat only, cooked, roasted",熟·烤·纯肉,179,24.76,0,8.15,0,https://fdc.nal.usda.gov/food-details/172388/nutrients
+172421,水煮小扁豆,"Lentils, mature seeds, cooked, boiled, without salt",熟·水煮·无盐,116,9.02,20.13,0.38,7.9,https://fdc.nal.usda.gov/food-details/172421/nutrients
+172430,生花生仁,"Peanuts, all types, raw",生·花生仁,567,25.8,16.13,49.24,8.5,https://fdc.nal.usda.gov/food-details/172430/nutrients
+172451,油炸豆腐,"Tofu, fried",熟·油炸,270,18.82,8.86,20.18,3.9,https://fdc.nal.usda.gov/food-details/172451/nutrients
+172475,硬豆腐（硫酸钙点制）,"Tofu, raw, firm, prepared with calcium sulfate",未烹调·硬豆腐·硫酸钙点制,144,17.27,2.78,8.72,2.3,https://fdc.nal.usda.gov/food-details/172475/nutrients
 173424,水煮全蛋,"Egg, whole, cooked, hard-boiled",熟·全熟水煮·去壳可食部,155,12.58,1.12,10.61,0,https://fdc.nal.usda.gov/food-details/173424/nutrients
+173468,食盐,"Salt, table",成品·餐桌盐,0,0,0,0,0,https://fdc.nal.usda.gov/food-details/173468/nutrients
+173735,水煮黑豆,"Beans, black, mature seeds, cooked, boiled, without salt",熟·水煮·无盐,132,8.86,23.71,0.54,8.7,https://fdc.nal.usda.gov/food-details/173735/nutrients
+173740,水煮芸豆,"Beans, kidney, all types, mature seeds, cooked, boiled, without salt",熟·水煮·无盐·品种平均,127,8.67,22.8,0.5,6.4,https://fdc.nal.usda.gov/food-details/173740/nutrients
+173757,水煮鹰嘴豆,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",熟·水煮·无盐,164,8.86,27.42,2.59,7.6,https://fdc.nal.usda.gov/food-details/173757/nutrients
 173944,生香蕉,"Bananas, raw",生·去皮可食部,89,1.09,22.84,0.33,2.6,https://fdc.nal.usda.gov/food-details/173944/nutrients
+174277,酱油（大豆与小麦）,Soy sauce made from soy and wheat (shoyu),成品·大豆与小麦酿制,53,8.14,4.93,0.57,0.8,https://fdc.nal.usda.gov/food-details/174277/nutrients
+175168,熟养殖大西洋鲑鱼,"Fish, salmon, Atlantic, farmed, cooked, dry heat",熟·干热烹制·养殖,206,22.1,0,12.35,0,https://fdc.nal.usda.gov/food-details/175168/nutrients
+175177,熟罗非鱼,"Fish, tilapia, cooked, dry heat",熟·干热烹制,128,26.15,0,2.65,0,https://fdc.nal.usda.gov/food-details/175177/nutrients

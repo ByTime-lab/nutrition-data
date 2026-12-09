@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b16">
+  <meta name="description" content="按类别查找菜品和饮品，核对每百克热量或按实际份量换算。">
+  <title>菜品热量目录 · 步时</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">跳到菜品结果</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="wordmark"><img src="mark.svg" width="31" height="29" alt=""><strong>步时</strong><span>营养资料库</span></div>
+      <a href="#sources" class="source-jump">数据来源</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="hero-label"><span></span>菜品能量参考</p>
+        <h1 id="title">菜品热量目录</h1>
+        <p>按菜品分类查找每百克热量，也可以按实际重量换算。</p>
+      </div>
+      <dl class="headline-stats">
+        <div><dt>食物条目</dt><dd data-total>—</dd></div>
+        <div><dt>资料覆盖分类</dt><dd data-category-count>—</dd></div>
+        <div><dt>统一参考重量</dt><dd>100<span> 克</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="filters" aria-label="搜索与排序">
+      <div class="search-field">
+        <label for="search">搜索菜品</label>
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" fill="none" width="19" height="19" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="按菜名、分类或来源编号搜索">
+        </div>
+      </div>
+      <div>
+        <label for="sort">排序</label>
+        <div class="select-box"><select id="sort">
+          <option value="group">按菜品分类</option>
+          <option value="asc">热量从低到高</option>
+          <option value="desc">热量从高到低</option>
+        </select></div>
+      </div>
+      <div>
+        <label for="grams">按重量换算</label>
+        <div class="number-box"><input id="grams" type="number" value="100" min="0.1" max="10000" step="any" inputmode="decimal" aria-describedby="grams-hint"><span aria-hidden="true">克</span></div>
+        <small id="grams-hint" class="sr-only">请输入 0.1 至 10,000 克。</small>
+      </div>
+    </section>
+
+    <section class="catalog" aria-label="分类浏览">
+      <aside class="filter-nav">
+        <h2>菜品分类</h2>
+        <div class="select-box mobile-category"><select id="category" aria-label="菜品分类"><option value="">全部菜品</option></select></div>
+        <nav aria-label="菜品分类" data-categories></nav>
+      </aside>
+
+      <section class="results" id="results" aria-labelledby="result-title" tabindex="-1">
+        <div class="result-head">
+          <div><h2 id="result-title">全部菜品</h2><p data-result-summary role="status">正在读取资料</p></div>
+          <span class="unit-chip" data-energy-label>千卡 / 100 克</span>
+        </div>
+        <p class="basis">菜品保留来源原名与分类说明。相近菜品的实际热量会随食材与做法变化。</p>
+        <div data-results><p class="empty">正在加载菜品目录…</p></div>
+        <nav class="paging" aria-label="结果分页" data-paging hidden>
+          <button type="button" data-prev>上一页</button>
+          <span data-page aria-live="polite"></span>
+          <button type="button" data-next>下一页</button>
+        </nav>
+      </section>
+    </section>
+
+    <section id="sources" class="sources">
+      <div>
+        <h2>数据来源</h2>
+        <p data-dataset>美国农业部食物与营养数据库</p>
+      </div>
+      <div>
+        <p>此页展示整道菜品的能量参考。步时的拍照记餐按你确认的食材重量分别计算，两者使用不同的记录口径。</p>
+        <p>份量换算使用每百克参考热量乘以份量克数，再除以一百。</p>
+        <ul>
+          <li><a href="https://fdc.nal.usda.gov/data-documentation/" data-source-url target="_blank" rel="noopener noreferrer">查看官方数据说明</a></li>
+          <li><a href="../data/ingredients.csv" download>下载食材参考表</a></li>
+          <li><a href="../data/dishes.json" download>下载菜品目录数据</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>步时营养资料库</span><a href="#title">回到顶部</a></footer>
+  <noscript><p class="wrap empty">开启浏览器脚本可使用分类、搜索和份量换算。<a href="../data/dishes.json">下载菜品目录数据</a></p></noscript>
+</body>
+</html>

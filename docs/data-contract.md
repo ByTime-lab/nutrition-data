@@ -16,6 +16,8 @@
 
 用 `fdc_id` 关联压缩包中的 `food.csv` 与 `food_nutrient.csv`。按营养素编号 1008、1003、1005、1004、1079 分别读取能量、蛋白质、碳水、脂肪及膳食纤维的 `amount`。单位可在 `nutrient.csv` 核对。对食材名称和烹饪状态逐条对比后再映射入应用。
 
+本库的 [食材编号与中文选表](../data/ingredient-selection.csv) 记录每个条目的中文名与状态。[生成脚本](../scripts/build_ingredients.py) 使用上述档案与选表重建 `data/ingredients.csv`。用 `python scripts/build_ingredients.py <SR Legacy ZIP 路径>` 生成，再运行 `python scripts/validate.py` 核对。
+
 ### 导入与更新
 
 - 同一食材的生品、熟品、去皮带皮和含酱版本需独立映射。中文名不能替代来源编号。
