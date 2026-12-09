@@ -39,6 +39,12 @@ h1 { margin: 9px 0 12px; letter-spacing: -.05em; font-size: clamp(2.15rem, 5vw, 
 .headline-stats dt { color: #c2cdbd; font-size: .86rem; }
 .headline-stats dd { margin: 3px 0 0; font-weight: 750; color: var(--accent); font: 720 clamp(1.38rem, 3.6vw, 2.25rem)/1.25 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .headline-stats dd span { font-size: .86rem; font-weight: 550; color: #d2dccd; }
+.collections { display: flex; gap: 5px; flex-wrap: wrap; margin-block: 14px 10px; }
+.collections button { min-height: 42px; border: 1px solid transparent; border-radius: 7px; background: transparent; padding: 6px 13px; font-weight: 650; font-size: .9rem; }
+.collections button:hover:not(:disabled) { background: #e9eee5; border-color: var(--line); }
+.collections button[aria-pressed="true"] { background: var(--tint); border-color: #bed2b0; color: var(--forest); }
+.collections button:disabled { color: var(--muted); cursor: default; }
+.collection-notice { padding-inline: 6px; }
 .filters { display: grid; grid-template-columns: minmax(240px,1fr) minmax(140px, 190px) minmax(120px, 160px); gap: 14px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .filters label { display: block; margin-bottom: 6px; font-weight: 650; font-size: .88rem; }
 .search-box, .select-box, .number-box { display: flex; align-items: center; gap: 8px; border: 1px solid #cdd5cb; border-radius: 8px; background: var(--paper); min-height: 44px; padding-inline: 10px; }
@@ -73,6 +79,15 @@ h1 { margin: 9px 0 12px; letter-spacing: -.05em; font-size: clamp(2.15rem, 5vw, 
 .dish-subtitle { margin: 5px 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
 .dish-source { width: max-content; display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; color: var(--forest); }
 .dish-source:hover { color: #172b0e; }
+.recipe-toggle { background: transparent; padding: 4px 0; min-height: 28px; border: 0; text-decoration: underline; text-underline-offset: .23em; white-space: nowrap; }
+.recipe-panel { grid-column: 1 / -1; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper); border-radius: 7px; }
+.recipe-panel p { margin: 0; }
+.recipe-yield { color: var(--ink); font-weight: 650; }
+.recipe-note { color: var(--muted); font-size: .84rem; padding-top: 4px; margin: 0; }
+.recipe-ingredients { list-style: none; padding: 0; margin: 7px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 16px; }
+.recipe-ingredients li { display: flex; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding: 4px 0; color: var(--muted); font-size: .84rem; }
+.recipe-ingredients .dish-source { display: inline; width: auto; overflow-wrap: anywhere; }
+.recipe-ingredients span { flex-shrink: 0; }
 .energy-value { font: 740 1.25rem/1.18 system-ui,sans-serif; font-variant-numeric: tabular-nums; display: block; }
 .energy-value small { font: 500 .76rem/1.4 "Microsoft YaHei UI", system-ui,sans-serif; vertical-align: .1em; color: var(--muted); }
 .energy-basis { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; }
@@ -90,6 +105,18 @@ h1 { margin: 9px 0 12px; letter-spacing: -.05em; font-size: clamp(2.15rem, 5vw, 
 .sources h2 { margin: 0; font-size: 1.13rem; }
 .sources p { margin: 5px 0; color: var(--muted); }
 .sources ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; }
+.source-comparisons { margin-block: 24px; }
+.source-comparisons h2 { margin: 0; font-size: 1.35rem; }
+.comparison-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.comparison-card { border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 14px; }
+.comparison-card h3 { margin: 0; font-size: 1.05rem; }
+.comparison-summary { margin: 4px 0 9px; color: var(--muted); font-size: .86rem; }
+.comparison-entries { list-style: none; padding: 0; margin: 0; }
+.comparison-entries li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0 0; margin-top: 7px; border-top: 1px solid var(--line); }
+.comparison-entries p { margin: 2px 0 0; font-size: .83rem; color: var(--muted); }
+.comparison-entries a { display: inline; width: auto; }
+.comparison-value { flex: 0 0 auto; max-width: 45%; text-align: right; font-size: .88rem; overflow-wrap: anywhere; }
+.comparison-query { display: inline-block; margin-top: 8px; font-size: .85rem; }
 .footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; gap: 14px; padding: 14px 0 23px; font-size: .86rem; }
 @media (max-width: 860px) {
   .wrap { width: calc(100% - 36px); }
@@ -105,6 +132,8 @@ h1 { margin: 9px 0 12px; letter-spacing: -.05em; font-size: clamp(2.15rem, 5vw, 
   .headline-stats { margin-top: 22px; }
   .headline-stats dt { font-size: .76rem; }
   .headline-stats dd { font-size: 1.38rem; }
+  .collections { gap: 4px; }
+  .collections button { padding-inline: 7px; font-size: .81rem; }
   .filters { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; gap: 9px; }
   .search-field { grid-column: 1 / -1; }
   .catalog, .sources { display: block; }
@@ -119,4 +148,5 @@ h1 { margin: 9px 0 12px; letter-spacing: -.05em; font-size: clamp(2.15rem, 5vw, 
   .energy-value { font-size: 1.14rem; }
   .energy-value small { display: none; }
   .dish-source { font-size: .79rem; }
+  .recipe-ingredients, .comparison-list { grid-template-columns: 1fr; }
 }

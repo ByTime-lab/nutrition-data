@@ -1,0 +1,61 @@
+{
+  "comparisons": [
+    {
+      "name": "宫保鸡丁",
+      "kind": "菜品",
+      "summary": "同名菜的鸡肉、花生、油和酱汁比例可能不同。步时按成品克重估算，研究值按配方基准换算，美国调查条目代表其调查配方。记餐时按做法选用来源。",
+      "entries": [
+        {"source": "步时标准配方", "label": "家常示例，按可食成品重量", "value": "181.31 千卡／百克", "url": "https://bytime-lab.github.io/nutrition-data/site/?q=宫保鸡丁"},
+        {"source": "八大菜系营养研究", "label": "川菜炒制，按研究配方重量", "value": "250.65 千卡／百克", "url": "https://doi.org/10.6084/m9.figshare.32721765.v2"},
+        {"source": "美国农业部饮食调查", "label": "美国调查所用的宫保鸡做法，按可食重量", "value": "129 千卡／百克", "url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients"}
+      ]
+    },
+    {
+      "name": "糖醋里脊",
+      "kind": "菜品",
+      "summary": "研究同一版本内部也有同名记录，分别标为炒制和炸制。步时配方另外估算成品实际保留的油。保留三个值及其出处，记餐时选择对应做法。",
+      "entries": [
+        {"source": "步时标准配方", "label": "按成品重量，计入估计保留的用油", "value": "203.34 千卡／百克", "url": "https://bytime-lab.github.io/nutrition-data/site/?q=糖醋里脊"},
+        {"source": "八大菜系营养研究", "label": "川菜条目，炒制，配方重量", "value": "528.88 千卡／百克", "url": "https://doi.org/10.6084/m9.figshare.32721765.v2"},
+        {"source": "八大菜系营养研究", "label": "鲁菜条目，炸制，配方重量", "value": "339.22 千卡／百克", "url": "https://doi.org/10.6084/m9.figshare.32721765.v2"}
+      ]
+    },
+    {
+      "name": "扬州炒饭",
+      "kind": "菜品",
+      "summary": "香港研究的餐厅样本与步时家常配方都按成品重量，但肉、蛋、米饭和用油比例可不同。港式餐厅样本保留其研究出处与口径。",
+      "entries": [
+        {"source": "步时标准配方", "label": "家常版本，以瘦肉近似叉烧部分", "value": "156.33 千卡／百克", "url": "https://bytime-lab.github.io/nutrition-data/site/?q=扬州炒饭"},
+        {"source": "香港食物安全中心", "label": "本地餐食营养研究，按可食重量", "value": "200 千卡／百克", "url": "https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/programme_rafs_n_01_01_nvic.html"}
+      ]
+    },
+    {
+      "name": "红烧牛肉与肉汁牛肉",
+      "kind": "菜品",
+      "summary": "美国调查的肉汁牛肉没有精确对应中式红烧配方。该条作为相近查询结果供核对；记红烧牛肉选择明确的中式配方，或填实际食材。",
+      "entries": [
+        {"source": "步时标准配方", "label": "红烧牛肉，计入牛肩肉、用油及食用的酱汁", "value": "183.20 千卡／百克", "url": "https://bytime-lab.github.io/nutrition-data/site/?q=红烧牛肉"},
+        {"source": "美国农业部饮食调查", "label": "美国调查中的肉汁牛肉", "value": "156 千卡／百克", "url": "https://fdc.nal.usda.gov/food-details/2706379/nutrients"}
+      ]
+    },
+    {
+      "name": "熟白米饭",
+      "kind": "食物",
+      "summary": "长粒强化米、短粒精白米和混合米样本的品种与熟饭含水量不同。澳新条目另外区分是否计入膳食纤维供能。比较时保留原口径，按 1 千卡等于 4.184 千焦换算。",
+      "entries": [
+        {"source": "美国农业部食物成分库", "label": "熟长粒白米饭，营养强化", "value": "130 千卡／百克", "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients"},
+        {"source": "日本文部科学省食品成分表", "label": "熟短粒精白米，非糯米，水分 60 克／百克", "value": "156 千卡／百克", "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=01_01088_6&MODE=0"},
+        {"source": "澳新食品标准局食物成分库", "label": "无盐煮白米，混合粒型；原值计纤维 659 千焦，不计 650 千焦", "value": "约 157.5 或 155.4 千卡／百克", "url": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F007661"}
+      ]
+    },
+    {
+      "name": "熟牛肉",
+      "kind": "食物",
+      "summary": "同样写作熟牛肉，牛肩和牛后腿分别对应不同部位、脂肪修整和加热方式。手动拆食材时应按部位和生熟选择。",
+      "entries": [
+        {"source": "美国农业部食物成分库", "label": "炖熟牛肩肉块，瘦肉和脂肪合计", "value": "191 千卡／百克", "url": "https://fdc.nal.usda.gov/food-details/171203/nutrients"},
+        {"source": "日本文部科学省食品成分表", "label": "煮熟的进口牛后腿，去皮下脂肪", "value": "204 千卡／百克", "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=11_11271_7"}
+      ]
+    }
+  ]
+}

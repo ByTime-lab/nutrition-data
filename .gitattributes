@@ -1,1 +1,3 @@
 data/ingredients.csv text eol=lf
+data/chinese-dishes.json text eol=lf
+data/research-dishes.json text eol=lf

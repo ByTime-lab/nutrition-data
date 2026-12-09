@@ -21,9 +21,19 @@ assert.ok(browser, '需要已安装的 Chrome 或 Edge。');
 
 const contentTypes = new Map([
   ['/site/', 'text/html'], ['/site/catalog.css', 'text/css'], ['/site/catalog.js', 'text/javascript'],
-  ['/site/mark.svg', 'image/svg+xml'], ['/data/dishes.json', 'application/json']
+  ['/site/mark.svg', 'image/svg+xml'], ['/data/dishes.json', 'application/json'],
+  ['/data/chinese-dishes.json', 'application/json'], ['/data/research-dishes.json', 'application/json'],
+  ['/data/source-comparisons.json', 'application/json']
 ]);
-const catalog = JSON.parse(await readFile(join(root, 'data/dishes.json'), 'utf8'));
+const readData = async file => JSON.parse(await readFile(join(root, 'data', file), 'utf8'));
+const [catalog, chinese, research, comparisons] = await Promise.all(
+  ['dishes.json', 'chinese-dishes.json', 'research-dishes.json', 'source-comparisons.json'].map(readData)
+);
+const decimal = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
+const redBeef = chinese.dishes.find(dish => dish.name === '红烧牛肉');
+assert.ok(redBeef?.aliases.length > 0);
+assert.ok(research.dishes.length > 0);
+assert.ok(comparisons.comparisons.some(item => item.entries.length > 1));
 assert.ok(catalog.dishes.length > 24, '目录须有足够的数据覆盖分页。');
 const waitUntil = async (check, message) => {
   for (let attempts = 0; attempts < 100; attempts++) {
@@ -114,8 +124,55 @@ try {
   await viewport(1360, 890);
   await send('Page.navigate', {url: origin + '/site/'});
   await waitUntil(() => evaluate('document.querySelectorAll(".dish-title").length>0'), '真实资料没有显示在页面。');
-  assert.equal(await evaluate('Number(document.querySelector("[data-total]").textContent.replaceAll(",",""))'), catalog.dishes.length);
+  const readCount = selector => evaluate('Number(document.querySelector('+JSON.stringify(selector)+').textContent.replaceAll(",",""))');
+  const chineseCount = chinese.dishes.length + research.dishes.length;
+  assert.equal(await readCount('[data-chinese-total]'), chineseCount);
+  assert.equal(await readCount('[data-total]'), chineseCount + catalog.dishes.length);
   assert.equal(await evaluate('document.documentElement.lang'), 'zh-CN');
+  await setValue('#search', '红烧牛肉', 'input');
+  assert.equal(await evaluate('document.querySelector(".dish-title").textContent'), redBeef.name);
+  assert.match(await evaluate('document.querySelector(".dish-subtitle").textContent'), /示例配方估算/);
+
+  const selectCollection = key => evaluate('document.querySelector('+JSON.stringify('[data-collection="' + key + '"]')+').click()');
+  await selectCollection('chinese');
+  await setValue('#search', redBeef.aliases[0], 'input');
+  assert.equal(await evaluate('document.querySelector(".dish-title").textContent'), redBeef.name);
+  await evaluate('document.querySelector(".recipe-toggle").click()');
+  assert.equal(await evaluate('document.querySelector(".recipe-toggle").getAttribute("aria-expanded")'), 'true');
+  const panel = await evaluate('document.querySelector(".recipe-panel").innerText');
+  assert.ok(panel.includes(decimal.format(redBeef.yieldGrams) + ' 克'));
+  assert.ok(panel.includes(redBeef.ingredients[0].name));
+  assert.ok(await evaluate('document.querySelector(".recipe-ingredients a").href.startsWith("https://fdc.nal.usda.gov/")'));
+  await setValue('#grams', '150', 'input');
+  const redBeefDisplay = await evaluate('document.querySelector(".energy-value").firstChild.textContent');
+  assert.equal(redBeefDisplay, decimal.format(redBeef.kcal * 1.5));
+  assert.equal(await evaluate('document.querySelector(".recipe-toggle").getAttribute("aria-expanded")'), 'true');
+  await shot('nutrition-catalog-chinese');
+
+  const commonRecipe = chinese.dishes.find(dish => research.dishes.some(row => row.name === dish.name));
+  assert.ok(commonRecipe, '应有同名中餐可进行跨来源核对');
+  const commonResearch = research.dishes.find(row => row.name === commonRecipe.name);
+  await selectCollection('');
+  await setValue('#search', commonRecipe.name, 'input');
+  const commonRows = await evaluate('Array.from(document.querySelectorAll(".dish-line")).filter(row => row.querySelector(".dish-title")?.textContent==='+
+    JSON.stringify(commonRecipe.name)+').map(row => ({label:row.querySelector(".dish-subtitle").textContent,value:row.querySelector(".energy-value").firstChild.textContent}))');
+  assert.ok(commonRows.some(row => row.label.includes('步时示例配方估算') && row.value === decimal.format(commonRecipe.kcal * 1.5)));
+  assert.ok(commonRows.some(row => row.label.includes('八大菜系研究配方估算') && row.value === decimal.format(commonResearch.kcal * 1.5)));
+  await selectCollection('research');
+  assert.equal(await evaluate('document.querySelector(".dish-title").textContent'), commonRecipe.name);
+  assert.ok((await evaluate('document.querySelector(".dish-subtitle").textContent')).includes('原配方 ' + decimal.format(commonResearch.referenceGrams) + ' 克'));
+  assert.match(await evaluate('document.querySelector(".dish-source").href'), /^https:\/\//);
+  assert.equal(await evaluate('document.querySelector("[data-research-attribution]").hidden'), false);
+  await waitUntil(() => evaluate('!document.querySelector("#source-comparisons").hidden'), '跨来源对照未显示。');
+  const comparisonValues = await evaluate('Array.from(document.querySelectorAll(".comparison-value"), element => element.textContent)');
+  assert.ok(comparisons.comparisons[0].entries.every(entry => comparisonValues.includes(entry.value)));
+  assert.equal(await evaluate('document.querySelector("[data-comparison-jump] a").hash'), '#source-comparisons');
+  const firstDishComparison = comparisons.comparisons.find(item => item.kind === '菜品');
+  assert.equal(await evaluate('new URL(document.querySelector(".comparison-query").href).searchParams.get("q")'), firstDishComparison.name);
+
+  await selectCollection('usda');
+  await setValue('#search', '', 'input');
+  await setValue('#grams', '100', 'input');
   const headline = await evaluate('document.querySelector(".dish-title").textContent');
   await shot('nutrition-catalog-desktop');
   await evaluate('document.querySelector("[data-next]").click()');
@@ -126,7 +183,7 @@ try {
   assert.equal(await evaluate('document.querySelector(".dish-title").textContent'), testedDish.nameZh || testedDish.name);
   await setValue('#grams', '150', 'input');
   const displayed = await evaluate('document.querySelector(".energy-value").firstChild.textContent');
-  assert.equal(displayed, new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 1}).format(testedDish.kcalPer100g * 1.5));
+  assert.equal(displayed, decimal.format(testedDish.kcalPer100g * 1.5));
   assert.ok((await evaluate('document.querySelector(".dish-source").href')).startsWith('https://'));
 
   await setValue('#search', '鸡肉', 'input');
@@ -145,9 +202,17 @@ try {
   await evaluate('window.scrollTo(0,0)');
   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
   await shot('nutrition-catalog-mobile');
+  await send('Page.navigate', {url: origin + '/site/?q=' + encodeURIComponent('红烧牛肉')});
+  await waitUntil(() => evaluate('document.querySelector(".dish-title")?.textContent==="红烧牛肉"'), '未恢复网址指定的菜名搜索。');
+  await evaluate('document.querySelector(".recipe-toggle").click()');
+  assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
+  await shot('nutrition-catalog-chinese-mobile');
+  await send('Page.navigate', {url: origin + '/site/#source-comparisons'});
+  await waitUntil(() => evaluate('!document.querySelector("#source-comparisons")?.hidden && document.querySelector("#source-comparisons").getBoundingClientRect().top<innerHeight/2'),
+    '跨来源对照的直达链接未定位。');
   assert.deepEqual(outside, [], '页面打开或使用筛选时不应访问外部站点');
   assert.deepEqual(failures, [], '浏览器不应抛出脚本异常');
-  console.log('通过桌面和手机的目录加载、分类、中文食材词搜索、份量换算、排序、翻页与来源校验。');
+  console.log('通过桌面和手机的常见中餐、配方和来源对照、目录分类、搜索、份量换算、排序及翻页。');
 } finally {
   socket?.close();
   if (processChrome?.exitCode === null) {

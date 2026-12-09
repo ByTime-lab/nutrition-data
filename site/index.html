@@ -23,21 +23,29 @@
       <div class="hero-copy">
         <p class="hero-label"><span></span>菜品能量参考</p>
         <h1 id="title">菜品热量目录</h1>
-        <p>按菜品分类查找每百克热量，也可以按实际重量换算。</p>
+        <p>查常见中餐的配方参考和其他食物资料，按实际分量换算热量。</p>
       </div>
       <dl class="headline-stats">
-        <div><dt>食物条目</dt><dd data-total>—</dd></div>
-        <div><dt>资料覆盖分类</dt><dd data-category-count>—</dd></div>
+        <div><dt>中餐条目</dt><dd data-chinese-total>—</dd></div>
+        <div><dt>食物条目合计</dt><dd data-total>—</dd></div>
         <div><dt>统一参考重量</dt><dd>100<span> 克</span></dd></div>
       </dl>
     </section>
+
+    <div class="collections" role="group" aria-label="资料范围">
+      <button type="button" data-collection="" aria-pressed="true" disabled>全部资料</button>
+      <button type="button" data-collection="chinese" aria-pressed="false" disabled>中餐配方库</button>
+      <button type="button" data-collection="research" aria-pressed="false" disabled>八大菜系研究</button>
+      <button type="button" data-collection="usda" aria-pressed="false" disabled>美国饮食调查</button>
+    </div>
+    <p class="basis collection-notice" data-collection-notice role="status" hidden></p>
 
     <section class="filters" aria-label="搜索与排序">
       <div class="search-field">
         <label for="search">搜索菜品</label>
         <div class="search-box">
           <svg viewBox="0 0 20 20" fill="none" width="19" height="19" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <input id="search" type="search" autocomplete="off" placeholder="按菜名、分类或来源编号搜索">
+          <input id="search" type="search" autocomplete="off" placeholder="例如 红烧牛肉、鱼香肉丝">
         </div>
       </div>
       <div>
@@ -67,7 +75,7 @@
           <div><h2 id="result-title">全部菜品</h2><p data-result-summary role="status">正在读取资料</p></div>
           <span class="unit-chip" data-energy-label>千卡 / 100 克</span>
         </div>
-        <p class="basis">菜品保留来源原名与分类说明。相近菜品的实际热量会随食材与做法变化。</p>
+        <p class="basis" data-result-basis>中餐热量按示例配方估算，实值随食材、用油和做法变化。</p>
         <div data-results><p class="empty">正在加载菜品目录…</p></div>
         <nav class="paging" aria-label="结果分页" data-paging hidden>
           <button type="button" data-prev>上一页</button>
@@ -77,18 +85,29 @@
       </section>
     </section>
 
+    <section id="source-comparisons" class="source-comparisons" aria-labelledby="comparison-title" hidden>
+      <h2 id="comparison-title">同类食物的跨来源参考</h2>
+      <p class="basis">按各来源原样展示单位与做法。选择与自己餐食形态相符的数值。</p>
+      <div class="comparison-list" data-comparisons></div>
+    </section>
     <section id="sources" class="sources">
       <div>
         <h2>数据来源</h2>
         <p data-dataset>美国农业部食物与营养数据库</p>
       </div>
       <div>
-        <p>此页展示整道菜品的能量参考。步时的拍照记餐按你确认的食材重量分别计算，两者使用不同的记录口径。</p>
+        <p>常见中餐的热量使用每道菜的示例配方、食材用量和成品重量估算，添加了配方的条目可逐项查看原料出处。</p>
+        <p data-research-attribution hidden></p>
+        <p>手动记餐可按菜名与分量使用中餐参考值。拍照记餐按你确认的食材重量分别计算。</p>
         <p>份量换算使用每百克参考热量乘以份量克数，再除以一百。</p>
         <ul>
-          <li><a href="https://fdc.nal.usda.gov/data-documentation/" data-source-url target="_blank" rel="noopener noreferrer">查看官方数据说明</a></li>
+          <li data-comparison-jump hidden><a href="#source-comparisons">查看跨来源对照</a></li>
+          <li><a href="https://github.com/ByTime-lab/nutrition-data/blob/main/docs/chinese-dishes.md" data-chinese-source target="_blank" rel="noopener noreferrer">中餐估算方法</a></li>
+          <li><a href="https://fdc.nal.usda.gov/data-documentation/" data-source-url target="_blank" rel="noopener noreferrer">美国饮食调查说明</a></li>
           <li><a href="../data/ingredients.csv" download>下载食材参考表</a></li>
-          <li><a href="../data/dishes.json" download>下载菜品目录数据</a></li>
+          <li><a href="../data/chinese-dishes.json" download>下载常见中餐数据</a></li>
+          <li data-research-download hidden><a href="../data/research-dishes.json" download>下载八大菜系资料</a></li>
+          <li><a href="../data/dishes.json" download>下载美国饮食调查目录</a></li>
         </ul>
       </div>
     </section>
