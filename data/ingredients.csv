@@ -1,0 +1,11 @@
+fdc_id,name_zh,source_label,preparation,kcal_per_100g,protein_g_per_100g,carbs_g_per_100g,fat_g_per_100g,fiber_g_per_100g,source_url
+168409,带皮黄瓜,"Cucumber, with peel, raw",生·带皮,15,0.65,3.63,0.11,0.5,https://fdc.nal.usda.gov/food-details/168409/nutrients
+168878,熟长粒白米饭,"Rice, white, long-grain, regular, enriched, cooked",熟·营养强化白米,130,2.69,28.17,0.28,0.4,https://fdc.nal.usda.gov/food-details/168878/nutrients
+169967,水煮西兰花,"Broccoli, cooked, boiled, drained, without salt",熟·水煮沥干·无盐,35,2.38,7.18,0.41,3.3,https://fdc.nal.usda.gov/food-details/169967/nutrients
+170379,生西兰花,"Broccoli, raw",生,34,2.82,6.64,0.37,2.6,https://fdc.nal.usda.gov/food-details/170379/nutrients
+170457,生红番茄,"Tomatoes, red, ripe, raw, year round average",生·成熟红番茄·全年平均,18,0.88,3.89,0.2,1.2,https://fdc.nal.usda.gov/food-details/170457/nutrients
+171077,生鸡胸肉,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",生·去皮去骨·纯肉,120,22.5,0,2.62,0,https://fdc.nal.usda.gov/food-details/171077/nutrients
+171413,橄榄油,"Oil, olive, salad or cooking",沙拉或烹调油,884,0,0,100,0,https://fdc.nal.usda.gov/food-details/171413/nutrients
+171477,烤鸡胸肉,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",熟·烤·纯肉,165,31.02,0,3.57,0,https://fdc.nal.usda.gov/food-details/171477/nutrients
+173424,水煮全蛋,"Egg, whole, cooked, hard-boiled",熟·全熟水煮·去壳可食部,155,12.58,1.12,10.61,0,https://fdc.nal.usda.gov/food-details/173424/nutrients
+173944,生香蕉,"Bananas, raw",生·去皮可食部,89,1.09,22.84,0.33,2.6,https://fdc.nal.usda.gov/food-details/173944/nutrients

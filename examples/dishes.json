@@ -1,0 +1,25 @@
+[
+  {
+    "name": "鸡胸肉西兰花饭",
+    "grams": 300,
+    "components": [
+      {"fdc_id": "168878", "percent": 45},
+      {"fdc_id": "171477", "percent": 35},
+      {"fdc_id": "169967", "percent": 18},
+      {"fdc_id": "171413", "percent": 2}
+    ],
+    "expected_known_kcal": 420.69,
+    "complete": true
+  },
+  {
+    "name": "鸡蛋拌黄瓜，调味料待确认",
+    "grams": 200,
+    "components": [
+      {"fdc_id": "173424", "percent": 45},
+      {"fdc_id": "168409", "percent": 50},
+      {"fdc_id": null, "name": "调味料", "percent": 5}
+    ],
+    "expected_known_kcal": 154.5,
+    "complete": false
+  }
+]
